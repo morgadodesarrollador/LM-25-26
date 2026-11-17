@@ -8,6 +8,8 @@ header {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+    background-color: black;
+    color: white;
 }
 
 header nav{
@@ -36,7 +38,8 @@ header h1 {
     flex-basis: 80%;
     order:4;
 }
-header i {
+header i#menu {
+    display: flex;
     border: 1px solid black;
     padding: 10px;
     flex-basis: 10%;
@@ -47,4 +50,18 @@ header nav#secciones {
     padding: 10px;
     flex-basis: 100%;
     order:6;
+    display: flex;
+    flex-direction: column;
+
+}
+header nav#secciones a {
+    color: white;
+    border: 1px solid white;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 5px;
+}
+
+header nav#secciones a:last-child {
+    display: none;
 }

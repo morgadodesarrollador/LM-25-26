@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Catálogo de productos</title>
+</head>
+<body>
+  <h1>Catálogo de productos</h1>
+  <h2>Nuevo producto</h2>
+  <form id="alta">
+    <p>
+      <label for="nombre">Nombre del producto</label>
+      <input id="nombre" name="nombre" required pattern=".*\S.*">
+    </p>
+    <p>
+      <label for="precio">Precio (€)</label>
+      <input id="precio" name="precio" type="number" min="0" step="0.01" required>
+    </p>
+    <button id="guardar" type="submit">Guardar producto</button>
+  </form>
+  <p id="mensaje" role="status"></p>
+
+  <h2>Productos disponibles</h2>
+  <ul id="productos"></ul>
+  <p id="estado" role="status">Cargando productos…</p>
+
+  <script src="datosForm.js"></script>
+  <script>
+    async function mostrarProductos() {
+      const lista = document.querySelector("#productos");
+      const estado = document.querySelector("#estado");
+
+      try {
+        const productos = await obtenerProductos();
+        lista.replaceChildren();
+
+        for (const producto of productos) {
+          const elemento = document.createElement("li");
+          elemento.textContent = producto.nombre + " · " + producto.precio + " €";
+          lista.appendChild(elemento);
+        }
+
+        estado.textContent = productos.length === 0 ? "No hay productos." : "";
+      } catch (error) {
+        estado.textContent = "No se han podido cargar los productos.";
+        console.error(error);
+      }
+    }
+
+    const formulario = document.querySelector("#alta");
+    const boton = document.querySelector("#guardar");
+    const mensaje = document.querySelector("#mensaje");
+
+    formulario.addEventListener("submit", async function (evento) {
+      evento.preventDefault();
+      const nombre = formulario.elements.nombre.value.trim();
+      const precio = formulario.elements.precio.valueAsNumber;
+
+      boton.disabled = true;
+      mensaje.textContent = "Guardando…";
+      try {
+        await insertarProducto(nombre, precio);
+        formulario.reset();
+        mensaje.textContent = "Producto guardado.";
+        await mostrarProductos();
+      } catch (error) {
+        mensaje.textContent = "No se ha podido guardar el producto.";
+        console.error(error);
+      } finally {
+        boton.disabled = false;
+      }
+    });
+
+    mostrarProductos();
+  </script>
+</body>
+</html>

@@ -15,10 +15,16 @@ header h1 {
     flex-basis: 70%;
 }
 
-header i {
-    display: none;
+header i#menu {
+    display: none ;
 }
 
 header nav#secciones {
-    
+    flex-direction: row-reverse;
+}
+header nav#secciones a:last-child {
+    display: flex;
+}
+header nav#secciones a {
+    flex-basis: 20%;
 }
